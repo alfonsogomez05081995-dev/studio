@@ -31,23 +31,13 @@ export function AiTimelineAdvisor({ project, purchases }: AiTimelineAdvisorProps
     setIsLoading(true);
     setSuggestion(null);
 
-    const input = {
-      projectTimeline: timeline,
-      materialPurchases: formatPurchases(purchases),
-      projectGoals: goals,
-    };
+    // AI suggestions are disabled in the static version of the app.
+    toast({
+      variant: 'destructive',
+      title: 'Función no disponible',
+      description: 'Las sugerencias de IA no están disponibles en esta versión de la aplicación.',
+    });
 
-    const result = await getTimelineSuggestion(input);
-
-    if (result.success && result.data) {
-      setSuggestion(result.data);
-    } else {
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: result.error || 'No se pudo generar la sugerencia de cronograma.',
-      });
-    }
     setIsLoading(false);
   };
 
