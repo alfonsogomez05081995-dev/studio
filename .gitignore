@@ -1,0 +1,6 @@
+# Ignorar dependencias
+node_modules/
+
+# Ignorar archivos de entorno (si los tienes)
+.env
+/.next
